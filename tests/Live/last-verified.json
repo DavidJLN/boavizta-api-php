@@ -1,7 +1,7 @@
 {
     "verified_by": "bin/verify-live",
-    "verified_at": "2026-11-30T05:21:59Z",
+    "verified_at": "2026-12-07T05:21:15Z",
     "base_uri": "https://api.boavizta.org",
     "api_version": "2.6.0",
-    "sha256": "7106214927dbcee32cde6d1c93032286722c5a7d8bf0daf3afd3b7ea6e892c15"
+    "sha256": "e199f40070dcf005c8cc53c198b1b97a0aa93ed0d523fd44b4c41558575f8851"
 }
