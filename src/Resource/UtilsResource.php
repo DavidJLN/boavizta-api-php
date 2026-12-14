@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Boavizta\Api\Resource;
 
+use Boavizta\Api\Exception\ValidationException;
 use Boavizta\Api\Http\Transport;
 use Boavizta\Api\Response\CloudRegion;
 use Boavizta\Api\Response\CpuSpecification;
@@ -68,6 +69,9 @@ final class UtilsResource extends AbstractResource
 
     /**
      * Resolves a free-text CPU name to its specifications (fuzzy match).
+     *
+     * @throws ValidationException when the name matches several CPUs equally well
+     *         (BoaviztAPI 3.0.0+); `$e->body['candidates']` lists some of them
      */
     public function nameToCpu(string $cpuName): CpuSpecification
     {
@@ -84,6 +88,9 @@ final class UtilsResource extends AbstractResource
 
     /**
      * Resolves a free-text GPU name to its specifications (fuzzy match).
+     *
+     * @throws ValidationException when the name matches several GPUs
+     *         equally well (BoaviztAPI 3.0.0+); `$e->body['candidates']` lists some of them
      */
     public function nameToGpu(string $gpuName): GpuSpecification
     {

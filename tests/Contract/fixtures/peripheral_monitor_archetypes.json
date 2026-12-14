@@ -1,7 +1,7 @@
 {
     "recorded_by": "bin/record-fixtures",
-    "recorded_at": "2026-10-26T13:27:03Z",
-    "api_version": "2.5.0",
+    "recorded_at": "2026-12-14T10:25:25Z",
+    "api_version": "3.0.0",
     "request": {
         "method": "GET",
         "url": "https://api.boavizta.org/v1/peripheral/monitor/archetypes",
@@ -13,5 +13,5 @@
         "status": 200,
         "content_type": "application/json"
     },
-    "sha256": "3b4dfdef7e710f1463d4c37c91da139f5b356b79da3a1b1fadbb9df2e9af945c"
+    "sha256": "d58edb80dc8959902a7a7d0478f83a4ca8818ecd8b5ea8ded88b23ecdb845db2"
 }

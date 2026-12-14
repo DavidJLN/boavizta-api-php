@@ -1,7 +1,7 @@
 {
     "recorded_by": "bin/record-fixtures",
-    "recorded_at": "2026-10-26T13:27:03Z",
-    "api_version": "2.5.0",
+    "recorded_at": "2026-12-14T10:25:25Z",
+    "api_version": "3.0.0",
     "request": {
         "method": "GET",
         "url": "https://api.boavizta.org/v1/utils/name_to_cpu?cpu_name=Intel%20Xeon%20Gold%206134",
@@ -13,5 +13,5 @@
         "status": 200,
         "content_type": "application/json"
     },
-    "sha256": "79b951596c81491a7de4bf7dfeacc675877d73e451ed1dab9aa53a472120da7e"
+    "sha256": "0bf4f5021bda45da8133a3b61d85205054261202cacf7ec55cb90561d0aba2fd"
 }

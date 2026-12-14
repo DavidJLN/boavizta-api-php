@@ -4,7 +4,7 @@ PHP client for [BoaviztAPI](https://github.com/Boavizta/boaviztapi), Boavizta's 
 the multi-criteria environmental impact (climate, resources, energy, water…) of digital
 equipment, over its **manufacturing** (`embedded`) and **use** (`use`) phases.
 
-Tested with BoaviztAPI 2.6.0.
+Tested with BoaviztAPI 3.0.0.
 
 ## Quick start
 
@@ -207,8 +207,7 @@ thrown as is: your code does not depend on the implementation you picked.
 | `ConfigurationException` | at construction: no client found, timeout cannot be set | no |
 | `BoaviztaException` | parent of them all, and other 4xx statuses | no |
 
-A 500 is not retryable: the server did answer, and the same request will fail the same way
-(BoaviztAPI returns one for an unknown criterion).
+A 500 is not retryable: the server did answer, and the same request will fail the same way.
 
 #### Retries
 

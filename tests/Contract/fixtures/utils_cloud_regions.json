@@ -1,7 +1,7 @@
 {
     "recorded_by": "bin/record-fixtures",
-    "recorded_at": "2026-10-26T13:27:03Z",
-    "api_version": "2.5.0",
+    "recorded_at": "2026-12-14T10:25:25Z",
+    "api_version": "3.0.0",
     "request": {
         "method": "GET",
         "url": "https://api.boavizta.org/v1/utils/cloud_regions?provider=aws",
@@ -13,5 +13,5 @@
         "status": 200,
         "content_type": "application/json"
     },
-    "sha256": "51fee85ec3c4d55446e53aa24579f6cf53edef12b993b60f47067a278efe104b"
+    "sha256": "22307f6dfac3f8aaa115ea5a6f2d3acc674c53863e2c4f42eb897953bf2ee86b"
 }

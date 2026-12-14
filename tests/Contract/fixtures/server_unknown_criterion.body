@@ -1,1 +1,1 @@
-Internal Server Error
+{"detail":[{"type":"literal_error","loc":["query","criteria",0],"msg":"Input should be 'all', 'gwp', 'adp', 'pe', 'gwppb', 'gwppf', 'gwpplu', 'ir', 'lu', 'odp', 'pm', 'pocp', 'wu', 'mips', 'adpe', 'adpf', 'ap', 'ctue', 'ctuh_c', 'ctuh_nc', 'epf', 'epm', 'ept', 'fw' or 'fe'","input":"not-a-criterion","ctx":{"expected":"'all', 'gwp', 'adp', 'pe', 'gwppb', 'gwppf', 'gwpplu', 'ir', 'lu', 'odp', 'pm', 'pocp', 'wu', 'mips', 'adpe', 'adpf', 'ap', 'ctue', 'ctuh_c', 'ctuh_nc', 'epf', 'epm', 'ept', 'fw' or 'fe'"}}]}

@@ -25,7 +25,7 @@ use Boavizta\Api\Enum\PeripheralType;
 use Boavizta\Api\Enum\TerminalType;
 use Boavizta\Api\Exception\BoaviztaException;
 use Boavizta\Api\Exception\NotFoundException;
-use Boavizta\Api\Exception\ServerException;
+use Boavizta\Api\Exception\ValidationException;
 use Boavizta\Api\Request\ImpactOptions;
 use Boavizta\Api\Response\ArchetypeConfig;
 use Boavizta\Api\Response\ArchetypeParameter;
@@ -210,15 +210,18 @@ final class Scenarios
             }),
 
             new Scenario(
-                // The API answers an unknown criterion with a bare, non-JSON HTTP 500.
+                // Since BoaviztAPI 3.0.0 an unknown criterion is a 422 (a bare, non-JSON 500 before).
                 'server_unknown_criterion',
                 static fn (BoaviztaClient $c) => $c->server()->impactFromArchetype('dellR740', new ImpactOptions(criteria: ['not-a-criterion'])),
                 static function (mixed $error, mixed $body): void {
-                    Assert::assertInstanceOf(ServerException::class, $error);
-                    Assert::assertSame(500, $error->getCode());
+                    Assert::assertInstanceOf(ValidationException::class, $error);
+                    Assert::assertSame(422, $error->getCode());
                     Assert::assertFalse($error->isRetryable(), 'The same request will fail the same way');
-                    Assert::assertNull($error->body);
-                    Assert::assertNull($body);
+                    Assert::assertSame($body, $error->body);
+                    $errors = $error->errors();
+                    Assert::assertCount(1, $errors);
+                    Assert::assertSame(['query', 'criteria', 0], $errors[0]['loc'] ?? null);
+                    Assert::assertSame('literal_error', $errors[0]['type'] ?? null);
                 },
             ),
 
@@ -276,7 +279,10 @@ final class Scenarios
                 'iot_default_impact',
                 static fn (BoaviztaClient $c) => $c->iot()->impactFromArchetype(options: new ImpactOptions(criteria: [Criterion::Gwp])),
                 static function (mixed $result, mixed $body): void {
-                    Assert::assertTrue(self::impactResult($result, $body)->has(Criterion::Gwp));
+                    $result = self::impactResult($result, $body);
+                    Assert::assertTrue($result->has(Criterion::Gwp));
+                    // Since BoaviztAPI 3.0.0 (an all-zero estimate before).
+                    Assert::assertNull($result->impact(Criterion::Gwp)?->embedded, 'The API answers "not implemented" for the embedded gwp of the default IoT device');
                 },
             ),
 
@@ -301,7 +307,8 @@ final class Scenarios
                 Assert::assertSame('Intel Xeon Gold 6134', $cpu->name);
             }),
 
-            new Scenario('utils_name_to_gpu', static fn (BoaviztaClient $c) => $c->utils()->nameToGpu('NVIDIA A100'), static function (mixed $gpu, mixed $body): void {
+            // Since BoaviztAPI 3.0.0 a name matching several GPUs equally well is a 422: give the full name.
+            new Scenario('utils_name_to_gpu', static fn (BoaviztaClient $c) => $c->utils()->nameToGpu('NVIDIA A100 PCIe 40GB'), static function (mixed $gpu, mixed $body): void {
                 Assert::assertInstanceOf(GpuSpecification::class, $gpu);
                 Assert::assertIsArray($body);
                 Assert::assertSame('NVIDIA A100 PCIe 40GB', $gpu->name);
@@ -310,6 +317,15 @@ final class Scenarios
                 foreach (array_diff_key($body, ['units' => true, 'usage' => true]) as $key => $value) {
                     Assert::assertEquals($value, $read[$key] ?? null, $key);
                 }
+            }),
+
+            new Scenario('utils_name_to_gpu_ambiguous', static fn (BoaviztaClient $c) => $c->utils()->nameToGpu('NVIDIA A100'), static function (mixed $error, mixed $body): void {
+                Assert::assertInstanceOf(ValidationException::class, $error);
+                Assert::assertSame(422, $error->getCode());
+                Assert::assertSame($body, $error->body);
+                Assert::assertStringContainsString("'NVIDIA A100' matches 4 GPUs", $error->getMessage(), 'The detail string is the message');
+                Assert::assertSame([], $error->errors(), 'Not a FastAPI validation error: no list of errors');
+                Assert::assertContains('NVIDIA A100 PCIe 40GB', $error->body['candidates'] ?? []);
             }),
 
             new Scenario('utils_country_codes', static fn (BoaviztaClient $c) => $c->utils()->countryCodes(), static function (mixed $codes, mixed $body): void {

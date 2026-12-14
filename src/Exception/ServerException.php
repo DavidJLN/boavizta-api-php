@@ -8,7 +8,7 @@ namespace Boavizta\Api\Exception;
  * HTTP 5xx.
  *
  * Only 502, 503 and 504 are retryable: they say the server could not answer. A 500 says it answered
- * and failed; BoaviztAPI returns one for an unknown criterion, which no retry will fix.
+ * and failed, which no retry will fix.
  */
 final class ServerException extends BoaviztaException
 {

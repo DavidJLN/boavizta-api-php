@@ -1,7 +1,7 @@
 {
     "recorded_by": "bin/record-fixtures",
-    "recorded_at": "2026-10-26T13:27:03Z",
-    "api_version": "2.5.0",
+    "recorded_at": "2026-12-14T10:25:25Z",
+    "api_version": "3.0.0",
     "request": {
         "method": "POST",
         "url": "https://api.boavizta.org/v1/component/hdd?verbose=false&criteria=gwp",
@@ -16,5 +16,5 @@
         "status": 200,
         "content_type": "application/json"
     },
-    "sha256": "8576d8529f8f59ed039ff8c6ff2461ce421afbde407c2e503577b90bd2c681c8"
+    "sha256": "8c4a6b278ac59ade3f9cebf2c579b42246020a4055b06a20f6c91e6bfb3e1bdd"
 }

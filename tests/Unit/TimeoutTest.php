@@ -48,6 +48,10 @@ final class TimeoutTest extends TestCase
     public static function tearDownAfterClass(): void
     {
         if (self::$server !== null) {
+            // Outside Linux, the workers outlive their master: stopped first, by their parent's pid, or
+            // they keep the test run's output open and whatever reads it (`phpunit | tail`) never returns.
+            $pid = proc_get_status(self::$server)['pid'];
+            exec('pkill -TERM -P ' . $pid . ' 2>/dev/null');
             proc_terminate(self::$server);
             proc_close(self::$server);
             self::$server = null;

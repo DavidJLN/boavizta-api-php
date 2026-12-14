@@ -1,7 +1,7 @@
 {
     "recorded_by": "bin/record-fixtures",
-    "recorded_at": "2026-10-26T13:27:03Z",
-    "api_version": "2.5.0",
+    "recorded_at": "2026-12-14T10:25:25Z",
+    "api_version": "3.0.0",
     "request": {
         "method": "GET",
         "url": "https://api.boavizta.org/v1/iot/iot_device/archetypes",
@@ -13,5 +13,5 @@
         "status": 200,
         "content_type": "application/json"
     },
-    "sha256": "ca76262e2bf45a9b1eb25728fc52d02658089d5ad5782c2b3a863a5e409b0233"
+    "sha256": "29ccb350491b2f34cb63db5a371f126d2632cfbffca9c9e04cc45bb1ab25c647"
 }
